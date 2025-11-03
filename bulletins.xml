@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bulletins xmlns="http://ecole.com">
+  <bulletin>
+    <matricule_eleve>ELEVE-0001</matricule_eleve>
+    <trimestre>1</trimestre>
+    <annee_scolaire>2024-2025</annee_scolaire>
+    <moyennes_par_matiere>
+      <matiere>
+        <code_matiere>MAT-001</code_matiere>
+        <moyenne>15.5</moyenne>
+      </matiere>
+      <matiere>
+        <code_matiere>MAT-002</code_matiere>
+        <moyenne>14.0</moyenne>
+      </matiere>
+      <matiere>
+        <code_matiere>MAT-003</code_matiere>
+        <moyenne>17.0</moyenne>
+      </matiere>
+    </moyennes_par_matiere>
+    <moyenne_generale>15.5</moyenne_generale>
+    <rang>1</rang>
+    <appreciation_generale>Excellent travail, élève sérieuse</appreciation_generale>
+    <decision>Admis</decision>
+  </bulletin>
+</bulletins>

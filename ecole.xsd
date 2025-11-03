@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://ecole.com"
+           xmlns="http://ecole.com"
+           elementFormDefault="qualified">
+
+  <!-- ===== Type pour la classe ===== -->
+  <xs:simpleType name="ClasseType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="6ème"/>
+      <xs:enumeration value="5ème"/>
+      <xs:enumeration value="4ème"/>
+      <xs:enumeration value="3ème"/>
+      <xs:enumeration value="2nde"/>
+      <xs:enumeration value="1ère"/>
+      <xs:enumeration value="Terminale"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===== Type pour le sexe ===== -->
+  <xs:simpleType name="SexeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="M"/>
+      <xs:enumeration value="F"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===== Élèves ===== -->
+  <xs:element name="eleves">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="eleve" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="matricule" type="xs:string"/>
+              <xs:element name="nom" type="xs:string"/>
+              <xs:element name="prenom" type="xs:string"/>
+              <xs:element name="date_naissance" type="xs:date"/>
+              <xs:element name="classe" type="ClasseType"/>
+              <xs:element name="sexe" type="SexeType"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ===== Matières ===== -->
+  <xs:element name="matieres">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="matiere" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="code" type="xs:string"/>
+              <xs:element name="nom" type="xs:string"/>
+              <xs:element name="coefficient">
+                <xs:simpleType>
+                  <xs:restriction base="xs:integer">
+                    <xs:minInclusive value="1"/>
+                    <xs:maxInclusive value="5"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="professeur" type="xs:string"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ===== Notes ===== -->
+  <xs:element name="notes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="note" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="matricule_eleve" type="xs:string"/>
+              <xs:element name="code_matiere" type="xs:string"/>
+              <xs:element name="trimestre" type="xs:integer"/>
+              <xs:element name="note">
+                <xs:simpleType>
+                  <xs:restriction base="xs:decimal">
+                    <xs:minInclusive value="0"/>
+                    <xs:maxInclusive value="20"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="type">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="Devoir"/>
+                    <xs:enumeration value="Interrogation"/>
+                    <xs:enumeration value="Examen"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="date" type="xs:date"/>
+              <xs:element name="appreciation" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ===== Bulletins ===== -->
+  <xs:element name="bulletins">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="bulletin" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="matricule_eleve" type="xs:string"/>
+              <xs:element name="trimestre" type="xs:integer"/>
+              <xs:element name="annee_scolaire" type="xs:string"/>
+              <xs:element name="moyennes_par_matiere">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="matiere" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="code_matiere" type="xs:string"/>
+                          <xs:element name="moyenne" type="xs:decimal"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="moyenne_generale" type="xs:decimal"/>
+              <xs:element name="rang" type="xs:integer"/>
+              <xs:element name="appreciation_generale" type="xs:string"/>
+              <xs:element name="decision">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="Admis"/>
+                    <xs:enumeration value="Ajourné"/>
+                    <xs:enumeration value="Redouble"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
